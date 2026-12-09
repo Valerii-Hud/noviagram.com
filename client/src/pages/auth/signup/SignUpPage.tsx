@@ -133,7 +133,7 @@ const SignUpPage = () => {
 
           <button
             type="submit"
-            className="btn rounded-full btn-primary text-white mt-2"
+            className="btn rounded-full bg-green-800 btn-primary text-white mt-2"
           >
             {isPending ? 'Ładowanie' : 'Utwórz konto'}
           </button>
@@ -145,7 +145,7 @@ const SignUpPage = () => {
           <p className="text-white text-lg text-center">Masz już konto?</p>
 
           <Link to="/login">
-            <button className="btn rounded-full btn-primary text-zinc-900 btn-outline w-full">
+            <button className="btn rounded-full btn-primary text-white btn-outline w-full">
               Zalogować się
             </button>
           </Link>

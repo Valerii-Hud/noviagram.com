@@ -98,7 +98,7 @@ const LoginPage = () => {
 
           <button
             type="submit"
-            className="btn rounded-full btn-primary text-white mt-2"
+            className="btn rounded-full btn-primary text-white mt-2 bg-green-800"
           >
             {isPending ? 'Ładowanie...' : 'Zalogować się'}
           </button>
@@ -114,7 +114,7 @@ const LoginPage = () => {
           <p className="text-white text-lg">Nie masz konta?</p>
 
           <Link to="/signup">
-            <button className="btn rounded-full btn-primary text-zinc-900 btn-outline w-full">
+            <button className="btn rounded-full btn-primary text-white btn-outline w-full">
               Utwórz nowe
             </button>
           </Link>

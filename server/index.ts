@@ -36,6 +36,17 @@ app.use(cookieParser());
 //   })
 // );
 
+app.get('/.well-known/ard.json', (_req, res) => {
+  res.sendFile(
+    path.resolve(process.cwd(), 'client/dist/.well-known/ard.json'),
+    {
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+    }
+  );
+});
+
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', protectRoute, userRoutes);
 app.use('/api/v1/posts', protectRoute, postRoutes);
