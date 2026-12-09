@@ -220,220 +220,220 @@ const Post = ({ post }: { post: PostType }) => {
   const tagsToShow = post.tags?.slice(0, 5);
 
   return (
-    <>
-      <div className="flex gap-2 items-start p-4 border-b border-gray-700">
-        <div className="avatar">
+    <article className="flex gap-2 items-start p-4 border-b border-gray-700">
+      <div className="avatar">
+        <Link
+          to={`/profile/${postOwner.userName}`}
+          className="w-8 h-8 rounded-full overflow-hidden"
+        >
+          <img src={postOwner.profileImage || '/avatar-placeholder.png'} />
+        </Link>
+      </div>
+      <div className="flex flex-col flex-1">
+        <div className="flex gap-2 items-center">
           <Link
             to={`/profile/${postOwner.userName}`}
-            className="w-8 rounded-full overflow-hidden"
+            className="font-bold flex items-center gap-1"
           >
-            <img src={postOwner.profileImage || '/avatar-placeholder.png'} />
-          </Link>
-        </div>
-        <div className="flex flex-col flex-1">
-          <div className="flex gap-2 items-center">
-            <Link
-              to={`/profile/${postOwner.userName}`}
-              className="font-bold flex items-center gap-1"
-            >
-              {postOwner.fullName}
-              {postOwner.isVerified && (
-                <span>
-                  <MdOutlineVerified className="text-xl text-blue-400" />
-                </span>
-              )}
-            </Link>
-            <span className="text-gray-700 flex gap-1 text-sm">
-              <Link to={`/profile/${postOwner.userName}`}>
-                @{postOwner.userName}
-              </Link>
-              <span>·</span>
-              <span>{formattedDate}</span>
-            </span>
-            {isMyPost && (
-              <span className="flex justify-end flex-1">
-                {isDeleting ? (
-                  <LoadingSpinner size="sm" />
-                ) : (
-                  <FaTrash
-                    className="cursor-pointer hover:text-red-500"
-                    onClick={handleDeletePost}
-                  />
-                )}
+            {postOwner.fullName}
+            {postOwner.isVerified && (
+              <span>
+                <MdOutlineVerified className="text-xl text-blue-400" />
               </span>
             )}
-          </div>
-          <div className="flex flex-col gap-3 overflow-hidden">
-            <span>{post.text}</span>
-            {post.image && (
-              <img
-                src={post.image}
-                className="h-80 object-contain rounded-lg border border-gray-700"
-                alt=""
-              />
-            )}
-          </div>
-          <div className="flex flex-col gap-3 overflow-hidden">
-            {post.gif && (
-              <img
-                src={post.gif}
-                className="h-80 object-contain rounded-lg border border-gray-700"
-                alt=""
-              />
-            )}
-          </div>
+          </Link>
+          <span className="text-gray-700 flex gap-1 text-sm">
+            <Link to={`/profile/${postOwner.userName}`}>
+              @{postOwner.userName}
+            </Link>
+            <span>·</span>
+            <span>
+              <time>{formattedDate}</time>
+            </span>
+          </span>
+          {isMyPost && (
+            <span className="flex justify-end flex-1">
+              {isDeleting ? (
+                <LoadingSpinner size="sm" />
+              ) : (
+                <FaTrash
+                  className="cursor-pointer hover:text-red-500"
+                  onClick={handleDeletePost}
+                />
+              )}
+            </span>
+          )}
+        </div>
+        <div className="flex flex-col gap-3 overflow-hidden">
+          <blockquote>{post.text}</blockquote>
+          {post.image && (
+            <img
+              src={post.image}
+              className="h-80 object-contain rounded-lg border border-gray-700"
+              alt=""
+            />
+          )}
+        </div>
+        <div className="flex flex-col gap-3 overflow-hidden">
+          {post.gif && (
+            <img
+              src={post.gif}
+              className="h-80 object-contain rounded-lg border border-gray-700"
+              alt=""
+            />
+          )}
+        </div>
 
-          <div className="flex justify-between mt-3">
-            <div className="flex gap-4 items-center w-2/3 justify-between">
-              <div
-                className="flex gap-1 items-center group cursor-pointer"
-                onClick={handleLikePost}
-              >
-                {isLiking && <LoadingSpinner size="sm" />}
-                {!isLiked && !isLiking && (
-                  <FaRegHeart className="w-4 h-4 cursor-pointer text-slate-500 group-hover:text-pink-500" />
-                )}
-                {isLiked && !isLiking && (
-                  <FaRegHeart className="w-4 h-4 cursor-pointer text-pink-500 " />
-                )}
+        <div className="flex justify-between mt-3">
+          <div className="flex gap-4 items-center w-2/3 justify-between">
+            <div
+              className="flex gap-1 items-center group cursor-pointer"
+              onClick={handleLikePost}
+            >
+              {isLiking && <LoadingSpinner size="sm" />}
+              {!isLiked && !isLiking && (
+                <FaRegHeart className="w-4 h-4 cursor-pointer text-slate-500 group-hover:text-pink-500" />
+              )}
+              {isLiked && !isLiking && (
+                <FaRegHeart className="w-4 h-4 cursor-pointer text-pink-500 " />
+              )}
 
-                <span
-                  className={`text-sm  group-hover:text-pink-500 ${
-                    isLiked ? 'text-pink-500' : 'text-slate-500'
-                  }`}
-                >
-                  {post.likes?.length}
-                </span>
-              </div>
-              <div
-                className="flex gap-1 items-center group cursor-pointer"
-                onClick={handleDislikePost}
+              <span
+                className={`text-sm  group-hover:text-blue-500 ${
+                  isLiked ? 'text-blue-500' : 'text-slate-500'
+                }`}
               >
-                {isDisliking && <LoadingSpinner size="sm" />}
-                {!isDisliked && !isDisliking && (
-                  <FaHeartBroken className="w-4 h-4 cursor-pointer text-slate-500 group-hover:text-pink-500" />
-                )}
-                {isDisliked && !isDisliking && (
-                  <FaHeartBroken className="w-4 h-4 cursor-pointer text-pink-500 " />
-                )}
+                {post.likes?.length}
+              </span>
+            </div>
+            <div
+              className="flex gap-1 items-center group cursor-pointer"
+              onClick={handleDislikePost}
+            >
+              {isDisliking && <LoadingSpinner size="sm" />}
+              {!isDisliked && !isDisliking && (
+                <FaHeartBroken className="w-4 h-4 cursor-pointer text-slate-500 group-hover:text-red-500" />
+              )}
+              {isDisliked && !isDisliking && (
+                <FaHeartBroken className="w-4 h-4 cursor-pointer text-red-500 " />
+              )}
 
-                <span
-                  className={`text-sm  group-hover:text-pink-500 ${
-                    isDisliked ? 'text-pink-500' : 'text-slate-500'
-                  }`}
-                >
-                  {post.dislikes?.length}
-                </span>
-              </div>
-              <div
-                className="flex gap-1 items-center cursor-pointer group"
-                onClick={() => {
-                  const modal = document.getElementById(
-                    'comments_modal' + post._id
-                  ) as HTMLDialogElement | null;
-                  modal?.showModal();
-                }}
+              <span
+                className={`text-sm  group-hover:text-red-500 ${
+                  isDisliked ? 'text-red-500' : 'text-slate-500'
+                }`}
               >
-                <FaRegComment className="w-4 h-4  text-slate-500 group-hover:text-sky-400" />
-                <span className="text-sm text-slate-500 group-hover:text-sky-400">
-                  {post.comments?.length}
-                </span>
-              </div>
-              <dialog
-                id={`comments_modal${post._id}`}
-                className="modal border-none outline-none"
-              >
-                <div className="modal-box rounded border border-gray-600">
-                  <h3 className="font-bold text-lg mb-4">Komentarze</h3>
-                  <div className="flex flex-col gap-3 max-h-60 overflow-auto">
-                    {post.comments?.length === 0 && (
-                      <p className="text-sm text-slate-500">Brak komentarzy</p>
-                    )}
-                    {post.comments?.map((comment) => (
-                      <div key={comment._id} className="flex gap-2 items-start">
-                        <div className="avatar">
-                          <div className="w-8 rounded-full">
-                            <img
-                              src={
-                                comment.user.profileImage ||
-                                '/avatar-placeholder.png'
-                              }
-                            />
-                          </div>
-                        </div>
-                        <div className="flex flex-col">
-                          <div className="flex items-center gap-1">
-                            <span className="font-bold flex items-center gap-1">
-                              {comment.user.fullName}
-                              {comment.user.isVerified && (
-                                <span>
-                                  <MdOutlineVerified className="text-xl text-blue-400" />
-                                </span>
-                              )}
-                            </span>
-                            <span className="text-gray-700 text-sm">
-                              @{comment.user.userName}
-                            </span>
-                          </div>
-                          <div className="text-sm">{comment.text}</div>
+                {post.dislikes?.length}
+              </span>
+            </div>
+            <div
+              className="flex gap-1 items-center cursor-pointer group"
+              onClick={() => {
+                const modal = document.getElementById(
+                  'comments_modal' + post._id
+                ) as HTMLDialogElement | null;
+                modal?.showModal();
+              }}
+            >
+              <FaRegComment className="w-4 h-4  text-slate-500 group-hover:text-sky-400" />
+              <span className="text-sm text-slate-500 group-hover:text-sky-400">
+                {post.comments?.length}
+              </span>
+            </div>
+            <dialog
+              id={`comments_modal${post._id}`}
+              className="modal border-none outline-none"
+            >
+              <div className="modal-box rounded border border-gray-600">
+                <h3 className="font-bold text-lg mb-4">Komentarze</h3>
+                <div className="flex flex-col gap-3 max-h-60 overflow-auto">
+                  {post.comments?.length === 0 && (
+                    <p className="text-sm text-slate-500">Brak komentarzy</p>
+                  )}
+                  {post.comments?.map((comment) => (
+                    <div key={comment._id} className="flex gap-2 items-start">
+                      <div className="avatar">
+                        <div className="w-8 rounded-full">
+                          <img
+                            src={
+                              comment.user.profileImage ||
+                              '/avatar-placeholder.png'
+                            }
+                          />
                         </div>
                       </div>
-                    ))}
-                  </div>
-                  <form
-                    className="flex gap-2 items-center mt-4 border-t border-gray-600 pt-2"
-                    onSubmit={handlePostComment}
-                  >
-                    <textarea
-                      className="textarea w-full p-2 rounded-xl text-md resize-none border  focus:outline-none  border-gray-800"
-                      placeholder="Dodaj komentarz..."
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                    />
-                    <button className="btn btn-primary rounded-full btn-sm text-white px-4">
-                      {isCommenting ? (
-                        <span className="loading loading-spinner loading-md"></span>
-                      ) : (
-                        'Post'
-                      )}
-                    </button>
-                  </form>
+                      <div className="flex flex-col">
+                        <div className="flex items-center gap-1">
+                          <span className="font-bold flex items-center gap-1">
+                            {comment.user.fullName}
+                            {comment.user.isVerified && (
+                              <span>
+                                <MdOutlineVerified className="text-xl text-blue-400" />
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-gray-700 text-sm">
+                            @{comment.user.userName}
+                          </span>
+                        </div>
+                        <div className="text-sm">{comment.text}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <form method="dialog" className="modal-backdrop">
-                  <button className="outline-none">close</button>
+                <form
+                  className="flex gap-2 items-center mt-4 border-t border-gray-600 pt-2"
+                  onSubmit={handlePostComment}
+                >
+                  <textarea
+                    className="textarea w-full p-2 rounded-xl text-md resize-none border  focus:outline-none  border-gray-800"
+                    placeholder="Dodaj komentarz..."
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                  />
+                  <button className="btn btn-primary rounded-full btn-sm text-white px-4">
+                    {isCommenting ? (
+                      <span className="loading loading-spinner loading-md"></span>
+                    ) : (
+                      'Post'
+                    )}
+                  </button>
                 </form>
-              </dialog>
-            </div>
-            <div
-              className="flex w-1/3 justify-end gap-2 items-center"
-              onClick={handleRepostPost}
-            >
-              <MdOutlineRepeat
-                className={`w-5 h-5  cursor-pointer  hover:text-blue-500 ${isReposted ? 'text-blue-500' : 'text-slate-500'}`}
-              />
-            </div>
-            <div
-              className="flex w-1/3 justify-end gap-2 items-center"
-              onClick={handleSavePost}
-            >
-              <FaRegBookmark
-                className={`w-4 h-4  cursor-pointer  hover:text-green-500 ${isSaved ? 'text-green-500' : 'text-slate-500'}`}
-              />
-            </div>
-          </div>
-          <div className="flex gap-2 mt-4 flex-wrap text-xs">
-            {tagsToShow?.map((tag) => (
-              <div
-                className="border rounded-xl border-gray-600 px-2 py-1"
-                key={tag}
-              >
-                {tag}
               </div>
-            ))}
+              <form method="dialog" className="modal-backdrop">
+                <button className="outline-none">close</button>
+              </form>
+            </dialog>
+          </div>
+          <div
+            className="flex w-1/3 justify-end gap-2 items-center"
+            onClick={handleRepostPost}
+          >
+            <MdOutlineRepeat
+              className={`w-5 h-5  cursor-pointer  hover:text-emerald-500 ${isReposted ? 'text-emerald-500' : 'text-slate-500'}`}
+            />
+          </div>
+          <div
+            className="flex w-1/3 justify-end gap-2 items-center"
+            onClick={handleSavePost}
+          >
+            <FaRegBookmark
+              className={`w-4 h-4  cursor-pointer  hover:text-amber-600 ${isSaved ? 'text-amber-600' : 'text-slate-500'}`}
+            />
           </div>
         </div>
+        <div className="flex gap-2 mt-4 flex-wrap text-xs">
+          {tagsToShow?.map((tag) => (
+            <div
+              className="border rounded-xl border-gray-600 px-2 py-1"
+              key={tag}
+            >
+              {tag}
+            </div>
+          ))}
+        </div>
       </div>
-    </>
+    </article>
   );
 };
 export default Post;

@@ -38,9 +38,8 @@ const Sidebar = () => {
   };
 
   return (
-    <div className=" md:flex-[2_2_0] md:w-20 max-w-52">
+    <aside className=" md:flex-[2_2_0] md:w-20 max-w-52">
       <div className="fixed bottom-0 left-0 w-full h-20 flex flex-row justify-between border-t border-gray-700 md:sticky md:top-0 md:left-0 md:h-screen md:w-full md:flex-col md:border-t-0 md:border-r box-border z-50">
-        {' '}
         <Link
           to="/"
           className="hidden md:flex justify-center md:justify-start items-center mt-10"
@@ -50,8 +49,7 @@ const Sidebar = () => {
             Noviagram
           </span>
         </Link>
-        <div className="flex-1 flex items-center">
-          {' '}
+        <nav className="flex-1 flex items-center">
           <ul className="flex h-full flex-row md:flex-col gap-5 md:gap-3 w-full justify-center bg-stone-900  border border-gray-800 md:bg-transparent md:border-none">
             <li className="flex justify-center md:justify-start">
               <Link
@@ -81,7 +79,7 @@ const Sidebar = () => {
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
         {authUser && (
           <Link
             to={`/profile/${authUser.userName}`}
@@ -109,7 +107,7 @@ const Sidebar = () => {
           </Link>
         )}
       </div>
-    </div>
+    </aside>
   );
 };
 export default Sidebar;

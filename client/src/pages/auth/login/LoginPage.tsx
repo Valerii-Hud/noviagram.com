@@ -59,7 +59,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="max-w-screen-xl mx-auto flex h-screen">
+    <main className="max-w-screen-xl mx-auto flex h-screen">
       <div className="flex-1 hidden lg:flex items-center justify-center">
         <NoviagramLogo className="lg:w-2/3 fill-white" />
       </div>
@@ -120,7 +120,7 @@ const LoginPage = () => {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
