@@ -1,5 +1,5 @@
 {
-  "name": "manu-scripto.com",
+  "name": "noviagram.com",
   "module": "./server/index.ts",
   "type": "module",
   "private": true,

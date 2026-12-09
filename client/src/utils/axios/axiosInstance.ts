@@ -8,6 +8,7 @@ import axios from 'axios';
 //   withCredentials: true,
 // });
 
+//Production
 const axiosInstance = axios.create({
   baseURL: '/',
   headers: {
