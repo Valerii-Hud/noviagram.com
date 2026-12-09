@@ -1,31 +1,25 @@
 
 # Noviagram
 
-> Noviagram to platforma społecznościowa, która umożliwia użytkownikom tworzenie, udostępnianie i odkrywanie treści oraz nawiązywanie kontaktów z innymi osobami.
+> Noviagram to platforma społecznościowa umożliwiająca tworzenie, udostępnianie i odkrywanie treści oraz nawiązywanie kontaktów z innymi użytkownikami.
 
-## O platformie
+Noviagram umożliwia użytkownikom publikowanie treści, odkrywanie inspiracji i korzystanie z funkcji społecznościowych.
 
-Noviagram to serwis społecznościowy skupiający się na dzieleniu się pomysłami, publikowaniu treści, odkrywaniu inspiracji i budowaniu relacji między użytkownikami.
+## Oficjalne zasoby
 
-## Oficjalna strona
-
-- Strona główna: https://noviagram.com/
+- [Strona główna Noviagram](https://noviagram.com/): oficjalna strona platformy.
+- [Mapa witryny](https://noviagram.com/sitemap.xml): lista publicznych adresów URL.
+- [Plik robots.txt](https://noviagram.com/robots.txt): zasady dostępu dla robotów indeksujących.
+- [Informacje dla agentów AI](https://noviagram.com/llms.txt): opis platformy i jej zasobów.
 
 ## Publiczne treści
 
-Na platformie Noviagram mogą znajdować się publicznie dostępne:
-- Profile użytkowników
-- Publikacje i posty
-- Zdjęcia i materiały multimedialne
-- Publiczne dyskusje
+- [Publiczne profile](https://noviagram.com/): profile dostępne zgodnie z ustawieniami prywatności.
+- Publiczne publikacje i materiały użytkowników.
 
-## Zasady korzystania z treści
+## Zasady
 
-- Uwzględniaj wyłącznie treści publicznie dostępne.
-- Prywatne profile i wiadomości nie są publicznymi zasobami.
-- Treści publikowane przez użytkowników mogą być aktualizowane lub usuwane.
-- Prawa do treści należą do ich autorów.
-
-## Informacje dodatkowe
-
-Oficjalna strona: https://noviagram.com/
+- Korzystaj wyłącznie z publicznie dostępnych informacji.
+- Nie próbuj uzyskiwać dostępu do prywatnych profili ani wiadomości.
+- Treści użytkowników mogą być aktualizowane lub usuwane.
+- Prawa do publikowanych materiałów należą do ich autorów.

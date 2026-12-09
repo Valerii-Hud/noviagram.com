@@ -145,7 +145,7 @@ const SignUpPage = () => {
           <p className="text-white text-lg text-center">Masz już konto?</p>
 
           <Link to="/login">
-            <button className="btn rounded-full btn-primary text-white btn-outline w-full">
+            <button className="btn rounded-full btn-primary text-zinc-900 btn-outline w-full">
               Zalogować się
             </button>
           </Link>
