@@ -1,0 +1,31 @@
+
+# Noviagram
+
+> Noviagram to platforma społecznościowa, która umożliwia użytkownikom tworzenie, udostępnianie i odkrywanie treści oraz nawiązywanie kontaktów z innymi osobami.
+
+## O platformie
+
+Noviagram to serwis społecznościowy skupiający się na dzieleniu się pomysłami, publikowaniu treści, odkrywaniu inspiracji i budowaniu relacji między użytkownikami.
+
+## Oficjalna strona
+
+- Strona główna: https://noviagram.com/
+
+## Publiczne treści
+
+Na platformie Noviagram mogą znajdować się publicznie dostępne:
+- Profile użytkowników
+- Publikacje i posty
+- Zdjęcia i materiały multimedialne
+- Publiczne dyskusje
+
+## Zasady korzystania z treści
+
+- Uwzględniaj wyłącznie treści publicznie dostępne.
+- Prywatne profile i wiadomości nie są publicznymi zasobami.
+- Treści publikowane przez użytkowników mogą być aktualizowane lub usuwane.
+- Prawa do treści należą do ich autorów.
+
+## Informacje dodatkowe
+
+Oficjalna strona: https://noviagram.com/

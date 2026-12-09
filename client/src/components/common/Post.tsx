@@ -213,7 +213,6 @@ const Post = ({ post }: { post: PostType }) => {
 
   const handleRepostPost = () => {
     if (isReposting) return;
-    console.log(`post: ${post._id}`);
     repostPost();
   };
 

@@ -86,8 +86,6 @@ export const login = async (req: AuthRequest, res: Response) => {
       searchString: userName,
     });
 
-    console.log(`user ${user}`);
-
     if (
       !user ||
       !user.password ||

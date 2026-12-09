@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:noviagram.com:skill:public-discovery",
+      "displayName": "Noviagram Public Discovery",
+      "type": "application/agent-skills+md",
+      "url": "https://noviagram.com/noviagram-agent-skill.md",
+      "description": "Instrukcja dla agentów AI dotycząca odkrywania i korzystania z publicznie dostępnych treści platformy Noviagram.",
+      "representativeQueries": [
+        "Znajdź publiczne treści na Noviagram",
+        "Pomóż odkrywać publiczne publikacje na Noviagram",
+        "Znajdź informacje o platformie Noviagram"
+      ],
+      "tags": ["social-network", "public-content", "content-discovery"]
+    }
+  ]
+}

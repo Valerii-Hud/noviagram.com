@@ -1,0 +1,13 @@
+
+User-agent: *
+Allow: /
+
+
+Disallow: /login
+Disallow: /signup
+Disallow: /notifications
+Disallow: /api/
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://noviagram.com/sitemap.xml
