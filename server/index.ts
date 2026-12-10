@@ -7,7 +7,7 @@ import reportRoutes from './routes/report.route';
 import notificationRoutes from './routes/notification.route';
 import { ENV_VARS } from './lib/env/envVars.lib';
 import cookieParser from 'cookie-parser';
-// import cors from 'cors'; // development
+import cors from 'cors'; // development
 import connectToMongoDB from './lib/db/connectToMongoDB.lib';
 import protectRoute from './middlewares/protectRoute.middleware';
 import { v2 as cloudinary } from 'cloudinary';
@@ -28,13 +28,13 @@ app.use(urlencoded({ extended: true }));
 app.use(express.json({ limit: '5mb' }));
 app.use(cookieParser());
 // Development
-// app.use(
-//   cors({
-//     origin: 'http://localhost:3000',
-//     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-//     credentials: true,
-//   })
-// );
+app.use(
+  cors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    credentials: true,
+  }),
+);
 
 app.get('/.well-known/ard.json', (_req, res) => {
   res.json({
@@ -69,6 +69,6 @@ if (process.env.NODE_ENV === 'production') {
 app.listen(ENV_VARS.PORT, () => {
   connectToMongoDB(MONGO_URI);
   console.log(
-    `Server running at: ${ENV_VARS.PROTOCOL}://${ENV_VARS.DOMAIN}:${ENV_VARS.PORT}`
+    `Server running at: ${ENV_VARS.PROTOCOL}://${ENV_VARS.DOMAIN}:${ENV_VARS.PORT}`,
   );
 });
